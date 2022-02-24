@@ -1,0 +1,3 @@
+if [ "${MACHINE}" == "qrb5165" ] ; then
+  OECMAKE_FIND_ROOT_PATH_MODE_PROGRAM = "BOTH"
+fi

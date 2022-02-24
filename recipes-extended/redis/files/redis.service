@@ -1,0 +1,13 @@
+[Unit]
+Description=Redis In-Memory Data Store
+After=network.target gstd.service
+
+[Service]
+ExecStart=/usr/bin/redis-server /etc/redis/redis.conf
+ExecStop=+/usr/bin/redis-cli shutdown
+Restart=on-failure
+LimitNOFILE=10032
+
+[Install]
+WantedBy=multi-user.target
+
