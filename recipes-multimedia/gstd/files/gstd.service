@@ -25,16 +25,21 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# Changes from Qualcomm Innovation Center are provided under the following license:
+
+# Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
 [Unit]
-Description=GSTreamer Daemon
+Description=GStreamer Daemon
 Requires=qmmf-server.service
 After=qmmf-server.service
 
 [Service]
 EnvironmentFile=-/etc/default/gstd
-ExecStartPre=-/bin/rm -f /run/gstd_unix_socket_0
-ExecStart=/usr/bin/gstd -u -b /run/gstd_unix_socket
-PIDFile=/run/gstd.pid
+ExecStartPre=-/bin/rm -f /run/gstd/gstd_unix_socket_0
+ExecStart=/usr/bin/gstd -f /run/gstd -u -b /run/gstd/gstd_unix_socket
+PIDFile=/run/gstd/gstd.pid
 Restart=on-failure
 
 [Install]
