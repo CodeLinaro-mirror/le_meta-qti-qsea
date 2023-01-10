@@ -27,7 +27,7 @@
 
 # Changes from Qualcomm Innovation Center are provided under the following license:
 
-# Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+# Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
 # SPDX-License-Identifier: BSD-3-Clause-Clear
 
 [Unit]
@@ -38,7 +38,8 @@ After=qmmf-server.service
 [Service]
 EnvironmentFile=-/etc/default/gstd
 ExecStartPre=-/bin/rm -f /run/gstd/gstd_unix_socket_0
-ExecStart=/usr/bin/gstd -f /run/gstd -u -b /run/gstd/gstd_unix_socket
+ExecStartPre=-/bin/rm -f /run/gstd/gstd_async_socket
+ExecStart=/usr/bin/gstd -f /run/gstd -u -b /run/gstd/gstd_unix_socket --async-base-path=/run/gstd/gstd_async_socket
 PIDFile=/run/gstd/gstd.pid
 Restart=on-failure
 
